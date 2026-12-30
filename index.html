@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f6fb" id="meta-theme-color" />
+  <title>Ôn Tập Lịch Sử — Quiz Tốc Độ & Ghi Nhớ</title>
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --bg-grad-1: rgba(59, 130, 246, 0.12);
+      --bg-grad-2: rgba(16, 185, 129, 0.08);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-hover: rgba(241, 245, 249, 0.95);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --primary-text: #ffffff;
+      --ok: #059669;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --ok-border: rgba(5, 150, 105, 0.45);
+      --bad: #dc2626;
+      --bad-soft: rgba(239, 68, 68, 0.1);
+      --bad-border: rgba(220, 38, 38, 0.45);
+      --warn: #d97706;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --star: #eab308;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-grad-1: rgba(59, 130, 246, 0.16);
+      --bg-grad-2: rgba(16, 185, 129, 0.1);
+      --surface: rgba(17, 24, 39, 0.84);
+      --surface-solid: #111827;
+      --surface-hover: rgba(30, 41, 59, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-text: #ffffff;
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --ok-border: rgba(52, 211, 153, 0.5);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.16);
+      --bad-border: rgba(248, 113, 113, 0.5);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --star: #facc15;
+      --shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-grad-1), transparent 42%),
+        radial-gradient(circle at 88% 12%, var(--bg-grad-2), transparent 38%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 max(12px, env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 -12px;
+      padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Progress bar in header */
+    .progress-wrap {
+      margin-top: 8px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* Mode Selector Strip */
+    .controls-strip {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .mode-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .pill .badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    html[data-theme="dark"] .pill .badge {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .pill.active .badge {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Quick toggles & live stats row */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-subtle);
+    }
+
+    .stats-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .stat-ok { color: var(--ok); }
+    .stat-bad { color: var(--bad); }
+    .stat-streak { color: var(--warn); }
+
+    .toggles-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .mini-toggle.on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mini-toggle .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-subtle);
+      opacity: 0.5;
+    }
+
+    .mini-toggle.on .dot {
+      background: var(--primary);
+      opacity: 1;
+    }
+
+    /* Main Question Card */
+    .card {
+      margin-top: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 24px 26px; }
+      .brand-title { font-size: 16px; }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-tag.tf {
+      background: rgba(168, 85, 247, 0.12);
+      color: #7e22ce;
+    }
+
+    html[data-theme="dark"] .q-tag.tf {
+      background: rgba(192, 132, 252, 0.18);
+      color: #d8b4fe;
+    }
+
+    .q-orig {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .star-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-subtle);
+      transition: all 0.15s ease;
+    }
+
+    .star-btn.starred {
+      color: var(--star);
+      border-color: rgba(234, 179, 8, 0.5);
+      background: rgba(234, 179, 8, 0.1);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 650;
+      line-height: 1.52;
+      color: var(--text);
+      margin: 0 0 16px;
+      white-space: pre-line;
+    }
+
+    @media (min-width: 640px) {
+      .q-text { font-size: 17.5px; }
+    }
+
+    /* TF Passage */
+    .passage-box {
+      margin: 0 0 16px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--text-muted);
+      white-space: pre-line;
+    }
+
+    .passage-source {
+      display: block;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-subtle);
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      min-height: 52px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+      transition: transform 0.08s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      margin-top: 1px;
+      transition: all 0.14s ease;
+    }
+
+    .opt-text {
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+      color: var(--text);
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--bad-border);
+      background: var(--bad-soft);
+      color: var(--text);
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.62;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 14.2px;
+      line-height: 1.52;
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-border);
+      color: var(--text);
+      animation: fadeSlide 0.18s ease;
+    }
+
+    .explain-box.is-wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad-border);
+    }
+
+    .explain-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ok);
+    }
+
+    .explain-box.is-wrong .explain-title {
+      color: var(--bad);
+    }
+
+    /* True/False Statements */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tf-item {
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-solid);
+      padding: 13px 14px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tf-item.state-ok {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+
+    .tf-item.state-bad {
+      border-color: var(--bad-border);
+      background: var(--bad-soft);
+    }
+
+    .tf-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .tf-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+    }
+
+    .tf-statement {
+      font-size: 14.8px;
+      line-height: 1.48;
+      flex: 1;
+      color: var(--text);
+    }
+
+    .tf-letter {
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      min-width: 78px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      transition: all 0.12s ease;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tf-btn.picked-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+
+    .tf-btn.picked-bad {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+
+    .tf-btn.reveal-ok {
+      border-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .tf-explain {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13.6px;
+      line-height: 1.46;
+      color: var(--text);
+    }
+
+    .tf-explain strong {
+      font-weight: 700;
+    }
+
+    .tf-explain .ans-ok { color: var(--ok); }
+    .tf-explain .ans-bad { color: var(--bad); }
+
+    /* Auto-next countdown strip */
+    .auto-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hint strip on desktop */
+    .kbd-hint {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      display: none;
+    }
+
+    @media (hover: hover) and (min-width: 700px) {
+      .kbd-hint { display: block; }
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 1px;
+    }
+
+    /* Sticky Bottom Navigation Bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+
+    .bottom-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .nav-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      min-width: 116px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .nav-btn.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .jump-btn {
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty / Summary State */
+    .summary-card {
+      margin-top: 16px;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-soft);
+      border: 5px solid var(--primary);
+    }
+
+    .score-pct {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .score-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 22px;
+    }
+
+    .summary-stat {
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+    }
+
+    .summary-stat .val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .summary-stat .lbl {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+    }
+
+    .action-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .action-btn.danger {
+      background: var(--bad-soft);
+      border-color: var(--bad-border);
+      color: var(--bad);
+    }
+
+    /* Drawer Modal (Question Grid) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.14s ease;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 78dvh;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    .modal-legend {
+      padding: 10px 18px 0;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--border-strong);
+    }
+
+    .leg-dot.ok { background: var(--ok); }
+    .leg-dot.bad { background: var(--bad); }
+    .leg-dot.cur { background: var(--primary); }
+
+    .grid-nums {
+      padding: 14px 18px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .num-tile {
+      height: 44px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num-tile.cur {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .num-tile.ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .num-tile.bad {
+      background: var(--bad-soft);
+      border-color: var(--bad-border);
+      color: var(--bad);
+    }
+
+    .num-tile.starred::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--star);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface-solid);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <div class="brand-title">Lịch Sử · Quiz Tốc Độ</div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="icon-btn" id="btn-grid" title="Danh sách câu hỏi" aria-label="Mở danh sách câu hỏi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-shuffle" title="Đảo đề &amp; làm lại (R)" aria-label="Đảo câu hỏi và làm lại">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+              <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+              <line x1="4" y1="4" x2="9" y2="9"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-theme" title="Đổi giao diện Sáng/Tối (M)" aria-label="Chuyển chế độ sáng tối">
+            <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="icon-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="progress-wrap" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <section class="controls-strip" aria-label="Tùy chọn ôn tập">
+      <div class="mode-pills" role="tablist">
+        <button type="button" class="pill active" data-mode="all">Tất cả <span class="badge" id="cnt-all">72</span></button>
+        <button type="button" class="pill" data-mode="mcq">Trắc nghiệm <span class="badge" id="cnt-mcq">61</span></button>
+        <button type="button" class="pill" data-mode="tf">Đúng / Sai <span class="badge" id="cnt-tf">11</span></button>
+        <button type="button" class="pill" data-mode="wrong">Câu sai <span class="badge" id="cnt-wrong">0</span></button>
+        <button type="button" class="pill" data-mode="star">Đánh dấu <span class="badge" id="cnt-star">0</span></button>
+      </div>
+      <div class="meta-row">
+        <div class="stats-inline">
+          <span id="stat-progress">0/72</span>
+          <span class="stat-ok" id="stat-correct">✓ 0</span>
+          <span class="stat-bad" id="stat-wrong">✗ 0</span>
+          <span class="stat-streak" id="stat-streak" title="Chuỗi trả lời đúng liên tiếp">🔥 0</span>
+        </div>
+        <div class="toggles-inline">
+          <button type="button" class="mini-toggle on" id="toggle-auto" title="Tự chuyển câu sau khi trả lời đúng (câu sai sẽ dừng để ghi nhớ)">
+            <span class="dot"></span>Tự nhảy
+          </button>
+          <button type="button" class="mini-toggle on" id="toggle-shuf-opt" title="Đảo thứ tự đáp án A/B/C/D">
+            <span class="dot"></span>Đảo A-D
+          </button>
+          <button type="button" class="mini-toggle" id="toggle-study" title="Hiện sẵn đáp án và giải thích để học thuộc nhanh">
+            <span class="dot"></span>Học thuộc
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-area"></main>
+
+    <div class="kbd-hint">
+      Phím tắt: <span class="kbd">A</span>-<span class="kbd">D</span> hoặc <span class="kbd">1</span>-<span class="kbd">4</span> chọn nhanh ·
+      <span class="kbd">←</span><span class="kbd">→</span> / <span class="kbd">Space</span> chuyển câu ·
+      <span class="kbd">S</span> đánh dấu · <span class="kbd">R</span> đảo đề · <span class="kbd">M</span> Sáng/Tối
+    </div>
+  </div>
+
+  <footer class="bottom-bar" id="bottom-bar">
+    <div class="bottom-inner">
+      <button type="button" class="nav-btn" id="btn-prev" aria-label="Câu trước">← Trước</button>
+      <button type="button" class="jump-btn" id="btn-jump">1 / 72</button>
+      <button type="button" class="nav-btn primary" id="btn-next" aria-label="Câu tiếp theo">Tiếp →</button>
+    </div>
+  </footer>
+
+  <!-- Navigator Modal -->
+  <div class="modal-backdrop" id="modal-grid" role="dialog" aria-modal="true" aria-label="Danh sách câu hỏi">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span>Chọn nhanh câu hỏi</span>
+        <button type="button" class="icon-btn" id="btn-close-grid" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-legend">
+        <span class="leg-item"><span class="leg-dot cur"></span>Hiện tại</span>
+        <span class="leg-item"><span class="leg-dot ok"></span>Đúng</span>
+        <span class="leg-item"><span class="leg-dot bad"></span>Sai</span>
+        <span class="leg-item">● Vàng: Đánh dấu</span>
+      </div>
+      <div class="grid-nums" id="grid-nums"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_DATA = {"mcq": [{"id": "mcq_1", "origNum": 1, "origLabel": "Câu 1", "type": "mcq", "question": "Một trong những nhiệm vụ dân tộc hàng đầu của các cuộc cách mạng tư sản thời kì cận đại là", "options": {"A": "đưa giai cấp công nhân và nhân dân lao động lên nắm chính quyền.", "B": "xóa bỏ triệt để chế độ bóc lột người và bất bình đẳng xã hội", "C": "xóa bỏ tình trạng chia cắt phong kiến, thống nhất thị trường dân tộc.", "D": "thành lập các tổ chức liên minh kinh tế - quân sự quốc tế."}, "answer": "C", "explanation": "Cách mạng tư sản có hai nhiệm vụ: dân tộc (thống nhất thị trường, hình thành quốc gia dân tộc) và dân chủ (xoá chế độ chuyên chế, xác lập dân chủ tư sản)."}, {"id": "mcq_2", "origNum": 2, "origLabel": "Câu 2", "type": "mcq", "question": "Cách mạng tháng Hai năm 1917 ở Nga đã lật đổ", "options": {"A": "chế độ quân chủ chuyên chế", "B": "chế độ độc tài quân sự", "C": "chính phủ tư sản lâm thời.", "D": "Chính quyền Xô viết"}, "answer": "A", "explanation": "Cách mạng tháng Hai lật đổ chế độ quân chủ chuyên chế Nga hoàng."}, {"id": "mcq_3", "origNum": 3, "origLabel": "Câu 3", "type": "mcq", "question": "Lãnh đạo cách mạng tháng Mười Nga năm 1917 là", "options": {"A": "Các Mác.", "B": "Ănghen.", "C": "Xtalin.", "D": "Lênin."}, "answer": "D", "explanation": "Lênin và Đảng Bôn-sê-vích lãnh đạo Cách mạng tháng Mười."}, {"id": "mcq_4", "origNum": 4, "origLabel": "Câu 4", "type": "mcq", "question": "Năm 1924, Hiến pháp đầu tiên của Liên Xô đã", "options": {"A": "hoàn thành quá trình thành lập nhà nước Liên Xô", "B": "kết thúc cuộc chiến tranh bảo vệ tổ quốc.", "C": "giải quyết yêu cầu hòa bình cho nhân dân", "D": "giải quyết vấn đề ruộng đất cho nông dân."}, "answer": "A", "explanation": "Hiến pháp năm 1924 đánh dấu việc hoàn thành quá trình thành lập Nhà nước Liên Xô."}, {"id": "mcq_5", "origNum": 5, "origLabel": "Câu 5", "type": "mcq", "question": "Nội dung nào sau đây là một trong những ý nghĩa về cuộc cải cách của vua Lê Thánh Tông ở thế kỉ XV?", "options": {"A": "Mở ra khả năng độc lập, tự chủ đầu tiên cho dân tộc ta.", "B": "Làm chuyển biến toàn bộ các hoạt động của quốc gia.", "C": "Tạo thế và lực cho ta đánh bại quân xâm lược Minh.", "D": "Tạo tiền đề cho cuộc chiến tranh xâm lược phương Bắc."}, "answer": "B", "explanation": "Cải cách tác động đến chính trị, quân sự, kinh tế, văn hoá - giáo dục, làm chuyển biến toàn bộ hoạt động của quốc gia."}, {"id": "mcq_6", "origNum": 6, "origLabel": "Câu 6", "type": "mcq", "question": "Để tăng cường sức mạnh quân đội, trong cải cách của mình, vua Lê Thánh Tông đã", "options": {"A": "Quy định chặt chẽ kỉ luật quân đội và huấn luyện, tập trận", "B": "Thải hồi những binh sĩ già yếu, bổ sung người khỏe mạnh", "C": "Tăng cường tuyển quân quy mô lớn, ồ ạt ở các địa phương", "D": "Chú trọng cải tiến vũ khí, phòng thủ những nơi hiểm yếu"}, "answer": "A", "explanation": "Lê Thánh Tông chú trọng kỉ luật quân đội, huấn luyện và tập trận."}, {"id": "mcq_7", "origNum": 7, "origLabel": "Câu 7", "type": "mcq", "question": "Đến cuối thế kỷ XIX, hầu hết các quốc gia ở khu vực Đông Nam Á đều trở thành thuộc địa của thực dân phương Tây, ngoại trừ", "options": {"A": "Việt Nam.", "B": "In-đô-nê-xi-a.", "C": "Phi-li-pin.", "D": "Xiêm (Thái Lan)."}, "answer": "D", "explanation": "Xiêm giữ được độc lập tương đối nhờ cải cách và chính sách ngoại giao mềm dẻo."}, {"id": "mcq_8", "origNum": 8, "origLabel": "Câu 8", "type": "mcq", "question": "Cuộc kháng chiến nào sau đây của nhân dân ta chống lại kẻ thù xâm lược đến từ phương Tây?", "options": {"A": "kháng chiến chống quân Mông Cổ", "B": "kháng chiến chống thực dân Pháp", "C": "kháng chiến chống quân Thanh", "D": "kháng chiến chống quân Tống"}, "answer": "B", "explanation": "Pháp là nước phương Tây; Mông Cổ, Thanh, Tống đến từ phương Bắc."}, {"id": "mcq_9", "origNum": 9, "origLabel": "Câu 9", "type": "mcq", "question": "Lãnh đạo cuộc kháng chiến của quân dân ta chống quân xâm lược Tống thế kỉ XI là", "options": {"A": "Lý Thường Kiệt.", "B": "Trần Hưng Đạo.", "C": "Lê lợi.", "D": "Quang Trung."}, "answer": "A", "explanation": "Lý Thường Kiệt lãnh đạo kháng chiến chống Tống (1075 - 1077)."}, {"id": "mcq_10", "origNum": 10, "origLabel": "Câu 10", "type": "mcq", "question": "Biện pháp phát hành tiền giấy (thông bảo hội sao) và hạn điền, hạn nô trong cải cách của Hồ Quý Ly nhằm mục đích chính là gì?", "options": {"A": "Phụ thuộc hoàn toàn vào nền kinh tế và tiền tệ của triều đại phương Bắc.", "B": "Xóa bỏ hoàn toàn chế độ quân chủ, lập nên nền kinh tế thị trường tự do.", "C": "Suy yếu kinh tế của thế lực quý tộc cũ, tập trung quyền lực vào tay chính quyền trung ương.", "D": "Khuyến khích quý tộc Trần tích trữ ruộng đất và nô tỳ với số lượng lớn."}, "answer": "C", "explanation": "Hạn điền, hạn nô và tiền giấy làm suy yếu kinh tế quý tộc Trần, tăng cường quyền lực trung ương."}, {"id": "mcq_11", "origNum": 11, "origLabel": "Câu 11", "type": "mcq", "question": "Chiến tranh bảo vệ Tổ quốc của ta là cuộc chiến tranh chính nghĩa. Tính chất chính nghĩa của cuộc chiến tranh được thể hiện chủ yếu thông qua", "options": {"A": "hình thức chiến tranh.", "B": "lực lượng tham gia.", "C": "mục đích chiến tranh.", "D": "thành phần lãnh đạo"}, "answer": "C", "explanation": "Tính chính nghĩa trước hết do mục đích: bảo vệ độc lập, chủ quyền."}, {"id": "mcq_12", "origNum": 12, "origLabel": "Câu 12", "type": "mcq", "question": "Lãnh đạo cuộc khởi nghĩa Lam Sơn là", "options": {"A": "Nguyễn Trãi.", "B": "Lê Lợi.", "C": "Lê Lai.", "D": "Đinh Liệt."}, "answer": "B", "explanation": "Lê Lợi dựng cờ và lãnh đạo khởi nghĩa Lam Sơn."}, {"id": "mcq_13", "origNum": 13, "origLabel": "Câu 13", "type": "mcq", "question": "Cách mạng tháng Mười Nga năm 1917 đã", "options": {"A": "lật đổ được Chính phủ tư sản lâm thời.", "B": "lật đổ được chế độ quân chủ chuyên chế.", "C": "đưa nước Nga ra khỏi cuộc Chiến tranh thế giới.", "D": "giải phóng các dân tộc khỏi chế độ tư bản chủ nghĩa."}, "answer": "A", "explanation": "Cách mạng tháng Mười lật đổ Chính phủ tư sản lâm thời. Chế độ quân chủ đã bị lật đổ từ Cách mạng tháng Hai."}, {"id": "mcq_14", "origNum": 14, "origLabel": "Câu 14", "type": "mcq", "question": "Một trong những nội dung cải cách về kinh tế - tài chính tiến bộ của Hồ Quý Ly và triều Hồ là", "options": {"A": "xóa bỏ hoàn toàn chế độ sở hữu ruộng đất của địa chủ phong kiến.", "B": "phát hành tiền giấy Thông bảo hội thực thay thế cho tiền đồng.", "C": "cho phép thương nhân nước ngoài tự do mở cảng buôn bán vật tư.", "D": "tịch thu toàn bộ ruộng đất của nhân dân chia cho quân sĩ."}, "answer": "B", "explanation": "Triều Hồ phát hành tiền giấy thay tiền đồng. Lưu ý: tên đúng là “Thông bảo hội sao”, đề in “Thông bảo hội thực”."}, {"id": "mcq_15", "origNum": 15, "origLabel": "Câu 15", "type": "mcq", "question": "Cuộc khởi nghĩa của Bà Triệu (năm 248) đã chống lại ách đô hộ của triều đại phong kiến phương Bắc nào sau đây?", "options": {"A": "Nhà Hán.", "B": "Nhà Ngô.", "C": "Nhà Đường.", "D": "Nhà Minh."}, "answer": "B", "explanation": "Năm 248, Bà Triệu khởi nghĩa chống nhà Ngô."}, {"id": "mcq_16", "origNum": 16, "origLabel": "Câu 16", "type": "mcq", "question": "Năm 1407, sau khi cuộc kháng chiến của nhà Hồ thất bại, nước ta rơi vào ách thống trị của triều đại phong kiến Trung Quốc nào sau đây?", "options": {"A": "Nhà Hán.", "B": "Nhà Đường.", "C": "Nhà Minh.", "D": "Nhà Tống."}, "answer": "C", "explanation": "Kháng chiến của nhà Hồ thất bại, nước ta bị nhà Minh đô hộ (1407 - 1427)."}, {"id": "mcq_17", "origNum": 17, "origLabel": "Câu 17", "type": "mcq", "question": "Thắng lợi của phong trào Tây Sơn ở cuối thế kỷ XVIII có đóng góp to lớn nào sau đây đối với lịch sử dân tộc?", "options": {"A": "Xóa bỏ ranh giới chia cắt đất nước, bước đầu hoàn thành sự nghiệp thống nhất dân tộc.", "B": "Mở ra thời kỳ Bắc thuộc lần thứ hai trong lịch sử Việt Nam.", "C": "Chấm dứt hoàn toàn sự xâm lược của các nước thực dân phương Tây.", "D": "Đưa Việt Nam trở thành quốc gia phát triển nhất khu vực Đông Nam Á."}, "answer": "A", "explanation": "Tây Sơn lật đổ các chính quyền Nguyễn, Trịnh, Lê, xoá bỏ sự chia cắt, đặt cơ sở thống nhất đất nước."}, {"id": "mcq_18", "origNum": 18, "origLabel": "Câu 18", "type": "mcq", "question": "Một trong những điểm giống nhau giữa khởi nghĩa Hai Bà Trưng năm 40 và khởi nghĩa Lý Bí năm 542 là", "options": {"A": "diễn ra qua hai giai đoạn khởi nghĩa và kháng chiến.", "B": "đều chống lại ách đô hộ của nhà Hán.", "C": "đều chống lại ách đô hộ của nhà Đường.", "D": "đều mở ra bước ngoặt mới trong lịch sử dân tộc."}, "answer": "D", "explanation": "Hai cuộc khởi nghĩa đều mở ra bước ngoặt mới. B, C sai vì Hai Bà Trưng chống nhà Hán, Lý Bí chống nhà Lương. ⚠ Phương án A cũng có cơ sở (cả hai đều có khởi nghĩa rồi kháng chiến), nên hỏi lại giáo viên. Dòng “D. Đại hội các Xô viết…” là của Câu 59 bị in lạc."}, {"id": "mcq_19", "origNum": 19, "origLabel": "Câu 19", "type": "mcq", "question": "Phân chia ruộng công ở các làng xã cho quan lại từ tam phẩm trở xuống đến các tầng lớp nhân dân là nội dung chủ yếu của chính sách cải cách nào sau đây của vua Lê Thánh Tông?", "options": {"A": "Quân điền", "B": "Hạn điền", "C": "Hạn nô", "D": "Lộc điền"}, "answer": "A", "explanation": "Quân điền là chia ruộng công làng xã cho quan từ tam phẩm trở xuống và các tầng lớp nhân dân."}, {"id": "mcq_20", "origNum": 20, "origLabel": "Câu 20", "type": "mcq", "question": "Công cuộc cải cách của vua Lê Thánh Tông thế kỉ XV không được tiến hành trên lĩnh vực nào sau đây?", "options": {"A": "Hành chính", "B": "Giáo dục", "C": "Kinh tế", "D": "Ngoại giao"}, "answer": "D", "explanation": "Cải cách không tập trung vào lĩnh vực ngoại giao."}, {"id": "mcq_21", "origNum": 21, "origLabel": "Câu 21 (1)", "type": "mcq", "question": "“Coi trọng biên soạn quốc sử” là nội dung cải cách của vua Lê Thánh Tông trên lĩnh vực nào sau đây?", "options": {"A": "Quân đội", "B": "Văn hóa", "C": "Luật pháp", "D": "Kinh tế"}, "answer": "B", "explanation": "Biên soạn quốc sử thuộc lĩnh vực văn hoá."}, {"id": "mcq_22", "origNum": 21, "origLabel": "Câu 21 (2)", "type": "mcq", "question": "Trong nội dung cải cách, Hồ Quý Ly và vua Lê Thánh Tông đều", "options": {"A": "bãi bỏ nhiều cơ quan, chức quan cũ có nhiều quyền lực", "B": "khuyến khích và đề cao sử dụng chữ Nôm trong thi cử", "C": "hạn chế sỡ hữu ruộng đất quy mô lớn của quý tộc tôn thất", "D": "tăng cường cơ chế giám sát, ràng buộc nhau giữa các cơ quan"}, "answer": "C", "explanation": "Cả hai đều có biện pháp hạn chế ruộng đất tư quy mô lớn của quý tộc (Hồ: hạn điền; Lê Thánh Tông: lộc điền, quân điền). ⚠ Câu này dễ gây tranh luận: D đúng rõ nhất với Lê Thánh Tông, kém rõ hơn với Hồ Quý Ly. Nên đối chiếu với giáo viên."}, {"id": "mcq_23", "origNum": 22, "origLabel": "Câu 22", "type": "mcq", "question": "Năm 1484, vua Lê Thánh Tông quyết định cho dựng bia ghi tên Tiến sĩ nhằm", "options": {"A": "tập trung quyền lực vào tay vua và triều đình trung ương", "B": "đề cao Nho học và tôn vinh các bậc trí thức Nho học", "C": "phát huy những phong tục tập quán tốt đẹp của dân tộc", "D": "tăng cường sự ràng buộc lẫn nhau giữa các cơ quan"}, "answer": "B", "explanation": "Dựng bia Tiến sĩ để tôn vinh người đỗ đạt, đề cao Nho học."}, {"id": "mcq_24", "origNum": 23, "origLabel": "Câu 23", "type": "mcq", "question": "Nguyên nhân chính dẫn đến tính chất đa dạng trong phong trào đấu tranh giành độc lập ở Đông Nam Á là do sự khác biệt về", "options": {"A": "vị trí địa lý và điều kiện tự nhiên giữa các vùng miền.", "B": "trình độ phát triển công nghệ thông tin và truyền thông.", "C": "bối cảnh lịch sử, chính sách cai trị của thực dân và lực lượng lãnh đạo.", "D": "số lượng dân số và quy mô diện tích của từng quốc gia."}, "answer": "C", "explanation": "Sự đa dạng do bối cảnh lịch sử, chính sách cai trị của thực dân và lực lượng lãnh đạo ở mỗi nước."}, {"id": "mcq_25", "origNum": 24, "origLabel": "Câu 24", "type": "mcq", "question": "Đặc điểm nổi bật của tình hình nước Nga sau cách mạng tháng Hai năm 1917 là", "options": {"A": "hai chính quyền song song tồn tại.", "B": "Nhân dân lên nắm chính quyền.", "C": "ba chính quyền tồn tại đồng thời.", "D": "giai cấp tư sản nắm chính quyền."}, "answer": "A", "explanation": "Tồn tại song song Chính phủ tư sản lâm thời và các Xô viết đại biểu công nhân, nông dân, binh lính."}, {"id": "mcq_26", "origNum": 25, "origLabel": "Câu 25", "type": "mcq", "question": "Hạn chế lớn nhất trong chính sách cải cách của Hồ Quý Ly dẫn đến sự thất bại nhanh chóng khi kháng chiến chống Minh là", "options": {"A": "không chú trọng đến việc xây dựng hệ thống phòng thủ quân sự kiên cố.", "B": "các chính sách cải cách quá rập khuôn theo mô hình của phương Tây.", "C": "giai cấp phong kiến nhà Trần ủng hộ hoàn toàn quân xâm lược Minh.", "D": "chưa tranh thủ được sức mạnh đại đoàn kết toàn dân và không làm ấm lòng dân."}, "answer": "D", "explanation": "Nhà Hồ không đoàn kết được toàn dân, mất lòng dân."}, {"id": "mcq_27", "origNum": 26, "origLabel": "Câu 26", "type": "mcq", "question": "Nhằm tăng cường sức mạnh quân sự để đối phó với cuộc xâm lược của nhà Minh cuối thế kỉ XIV, Hồ Quý Ly đã tiến hành", "options": {"A": "cải cách văn hoá, xã hội, giáo dục.", "B": "xây dựng toà thành Tây Đô kiên cố.", "C": "buộc vua Trần nhường ngôi cho mình.", "D": "ban hành chính sách hạn điền, hạn nô."}, "answer": "B", "explanation": "Thành Tây Đô là công trình phòng thủ kiên cố. Hạn điền, hạn nô là biện pháp kinh tế - xã hội."}, {"id": "mcq_28", "origNum": 27, "origLabel": "Câu 27", "type": "mcq", "question": "Thành tựu nổi bật của công cuộc cải cách mở cửa ở Trung Quốc từ năm 1978 đến nay đã khẳng định", "options": {"A": "sức sống và tiềm năng phát triển của chủ nghĩa xã hội trong thực tiễn.", "B": "sự diệt vong hoàn toàn của nền kinh tế thị trường tư bản chủ nghĩa.", "C": "vai trò lãnh đạo tuyệt đối của giai cấp tư sản ở Châu Á.", "D": "sự thống trị duy nhất của mô hình kinh tế tập trung bao cấp."}, "answer": "A", "explanation": "Thành tựu của Trung Quốc chứng tỏ sức sống và tiềm năng của chủ nghĩa xã hội."}, {"id": "mcq_29", "origNum": 28, "origLabel": "Câu 28", "type": "mcq", "question": "Nửa sau thế kỉ XIV, cuộc khởi nghĩa nông dân nào sau đây đã diễn chống lại nhà Trần?", "options": {"A": "Khởi nghĩa Ngô Bệ (Hải Dương).", "B": "Khởi nghĩa Phan Bá Vành (Thái Bình).", "C": "Khởi nghĩa Yên Thế (Bắc Giang).", "D": "Khởi nghĩa Lam Sơn (Thanh Hoá)."}, "answer": "A", "explanation": "Ngô Bệ khởi nghĩa ở Hải Dương vào giữa thế kỉ XIV. Các cuộc khởi nghĩa còn lại thuộc thời sau."}, {"id": "mcq_30", "origNum": 29, "origLabel": "Câu 29", "type": "mcq", "question": "Năm 1400, Hồ Quý Ly buộc vua Trần nhường ngôi và lập ra triều đại", "options": {"A": "nhà Lê sơ.", "B": "nhà Nguyễn.", "C": "nhà Hồ.", "D": "nhà Lý."}, "answer": "C", "explanation": "Năm 1400, Hồ Quý Ly lập ra nhà Hồ, đặt quốc hiệu Đại Ngu."}, {"id": "mcq_31", "origNum": 30, "origLabel": "Câu 30", "type": "mcq", "question": "Sau khi lên ngôi và lập ra nhà Hồ, Hồ Quý Ly đã tiếp tục", "options": {"A": "tổ chức kháng chiến chống quân Xiêm.", "B": "tổ chức kháng chiến chống quân Thanh", "C": "mở rộng lãnh thổ về phía Nam.", "D": "tiến hành cuộc cải cách sâu rộng."}, "answer": "D", "explanation": "Nhà Hồ tiếp tục công cuộc cải cách."}, {"id": "mcq_32", "origNum": 31, "origLabel": "Câu 31", "type": "mcq", "question": "Công cuộc cải cách của Hồ Quý Ly và triều đại nhà Hồ không bao gồm lĩnh vực nào sau đây?", "options": {"A": "Văn hoá - giáo dục.", "B": "Chính trị - quân sự.", "C": "Kinh tế - xã hội.", "D": "Thể thao - du lịch."}, "answer": "D", "explanation": "Thể thao - du lịch không thuộc nội dung cải cách."}, {"id": "mcq_33", "origNum": 32, "origLabel": "Câu 32", "type": "mcq", "question": "Cuộc cải cách của Hồ Quý Ly tiến hành trong bối cảnh lịch sử nào sau đây?", "options": {"A": "Nước Đại Việt lâm vào khủng hoảng trầm trọng.", "B": "Nhà Trần đang trong giai đoạn phát triển thịnh đạt.", "C": "Giặc Tống sang xâm lược nước ta lần thứ nhất.", "D": "Chế độ phong kiến Việt Nam phát triển đỉnh cao."}, "answer": "A", "explanation": "Cuối thế kỉ XIV, Đại Việt khủng hoảng trầm trọng."}, {"id": "mcq_34", "origNum": 33, "origLabel": "Câu 33", "type": "mcq", "question": "Về kinh tế - xã hội, nhằm hạn chế sự phát triển của chế độ sở hữu ruộng đất lớn trong các điền trang, thái ấp của quý tộc, Hồ Quý Ly đã", "options": {"A": "cho phát hành tiền giấy.", "B": "ban hành chính sách hạn điền.", "C": "cải cách chế độ giáo dục.", "D": "thống nhất đơn vị đo lường."}, "answer": "B", "explanation": "Hạn điền giới hạn số ruộng tư được sở hữu."}, {"id": "mcq_35", "origNum": 34, "origLabel": "Câu 34", "type": "mcq", "question": "Mối quan hệ giữa tiền đề kinh tế và sự bùng nổ của các cuộc cách mạng tư sản thời kì cận đại thể hiện ở điểm nào sau đây?", "options": {"A": "Kinh tế hàng hóa phát triển mâu thuẫn gay gắt với chế độ phong kiến suy ngoái.", "B": "Chế độ phong kiến tạo điều kiện thuận lợi tuyệt đối cho kinh tế tư bản chủ nghĩa.", "C": "Các cuộc phát kiến địa lý làm triệt tiêu hoàn toàn quan hệ sản xuất phong kiến.", "D": "Kinh tế nông nghiệp tự cung tự cấp trở thành động lực duy nhất của cách mạng."}, "answer": "A", "explanation": "Kinh tế hàng hoá, tư bản chủ nghĩa phát triển nhưng bị chế độ phong kiến kìm hãm."}, {"id": "mcq_36", "origNum": 35, "origLabel": "Câu 35", "type": "mcq", "question": "Sự ra đời của Liên bang cộng hòa xã hội chủ nghĩa Xô Viết (1922) đã", "options": {"A": "giải phóng các dân tộc trên toàn thế giới.", "B": "liên kết phong trào công nhân các nươc tư bản.", "C": "tạo sức mạnh tổng hợp để xây dựng đất nước.", "D": "đập tan âm mưu xâm lược của các nước đế quốc."}, "answer": "C", "explanation": "Liên bang tạo sức mạnh tổng hợp để xây dựng và bảo vệ đất nước."}, {"id": "mcq_37", "origNum": 36, "origLabel": "Câu 36", "type": "mcq", "question": "Chiến tranh bảo vệ Tổ quốc có vai trò quan trọng", "options": {"A": "trong việc hình thành và nâng cao lòng tự hào dân tộc.", "B": "trong việc hình thành và phát triển truyền thống yêu nước.", "C": "đối với sự sinh tồn và phát triển của quốc gia, dân tộc", "D": "khơi dậy và củng cố tinh thần đoàn kết, lòng tự hào dân tộc."}, "answer": "C", "explanation": "Đây là vai trò bao quát nhất: quyết định sự sinh tồn và phát triển của quốc gia, dân tộc."}, {"id": "mcq_38", "origNum": 37, "origLabel": "Câu 37", "type": "mcq", "question": "Một trong những cuộc kháng chiến thắng lợi tiêu biểu của dân tộc Việt Nam trước Cách mạng tháng Tám năm 1945 là", "options": {"A": "kháng chiến chống quân Nam Hán thế kỉ X", "B": "kháng chiến chống quân Triệu thế kỉ II TCN", "C": "kháng chiến chống quân Minh thế kỉ XV", "D": "kháng chiến chống thực dân Pháp thế kỉ XIX"}, "answer": "A", "explanation": "Chiến thắng Nam Hán năm 938 thắng lợi. Kháng chiến chống Triệu, chống Minh (1406 - 1407), chống Pháp (thế kỉ XIX) đều thất bại."}, {"id": "mcq_39", "origNum": 38, "origLabel": "Câu 38", "type": "mcq", "question": "Trận đánh quyết định nào đã diệt tan 5 vạn quân Xiêm xâm lược do Nguyễn Huệ chỉ huy năm 1785?", "options": {"A": "Trận Ngọc Hồi - Đống Đa.", "B": "Trận Rạch Gầm - Xoài Mút.", "C": "Trận Chi Lăng - Xương Giang.", "D": "Trận Bạch Đằng."}, "answer": "B", "explanation": "Trận Rạch Gầm - Xoài Mút (1785) đánh tan 5 vạn quân Xiêm."}, {"id": "mcq_40", "origNum": 39, "origLabel": "Câu 39", "type": "mcq", "question": "Một trong những đóng góp to lớn của phong trào Tây Sơn (1771-1802) đối với lịch sử dân tộc Việt Nam là", "options": {"A": "lật đổ ách đô hộ tàn bạo của nhà Minh ở Việt Nam.", "B": "thống nhất hoàn toàn đất nước về mặt nhà nước.", "C": "đánh tan quân xâm lược, bảo vệ nền độc lập dân tộc.", "D": "ngăn chặn được nguy cơ Pháp xâm lược Việt Nam."}, "answer": "C", "explanation": "Tây Sơn đánh tan quân Xiêm, quân Thanh. Việc thống nhất hoàn toàn về mặt nhà nước do nhà Nguyễn thực hiện năm 1802."}, {"id": "mcq_41", "origNum": 40, "origLabel": "Câu 40", "type": "mcq", "question": "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Nam Hán năm 938 diễn ra tại", "options": {"A": "sông Bạch Đằng.", "B": "sông Như Nguyệt.", "C": "bến Đông Bộ Đầu.", "D": "cửa ải Hàm Tử"}, "answer": "A", "explanation": "Ngô Quyền đánh tan quân Nam Hán trên sông Bạch Đằng."}, {"id": "mcq_42", "origNum": 41, "origLabel": "Câu 41", "type": "mcq", "question": "Sự phát triển của chủ nghĩa tư bản từ tự do cạnh tranh sang độc quyền gắn liền với sự xuất hiện của lực lượng nào?", "options": {"A": "Các công xã nông thôn phong kiến lâu đời.", "B": "Giai cấp chủ nô và tầng lớp quý tộc phong kiến.", "C": "Các tổ chức thợ thủ công phường hội truyền thống.", "D": "Các tổ chức độc quyền (Các-tel, Xanh-đi-ca, Tơ-rớt)."}, "answer": "D", "explanation": "Chủ nghĩa tư bản độc quyền gắn với các tổ chức độc quyền."}, {"id": "mcq_43", "origNum": 42, "origLabel": "Câu 42 (1)", "type": "mcq", "question": "Năm 544, khởi nghĩa của Lí Bí thắng lợi đã thành lập ra nhà nước", "options": {"A": "Vạn Xuân.", "B": "Đại Ngu.", "C": "Đại Việt.", "D": "Đại Cồ Việt."}, "answer": "A", "explanation": "Năm 544, Lý Bí lập nước Vạn Xuân."}, {"id": "mcq_44", "origNum": 42, "origLabel": "Câu 42 (2)", "type": "mcq", "question": "Đến nửa sau thế kỷ XIX, chủ nghĩa tư bản đã xác lập và mở rộng ở khu vực nào sau đây?", "options": {"A": "Châu Á và Châu Phi.", "B": "Châu Âu và Bắc Mỹ.", "C": "Đông Nam Á và Châu Đại Dương.", "D": "Bắc Phi và Trung Đông."}, "answer": "B", "explanation": "Chủ nghĩa tư bản xác lập ở châu Âu, Bắc Mỹ, rồi mở rộng ảnh hưởng ra thế giới."}, {"id": "mcq_45", "origNum": 44, "origLabel": "Câu 44", "type": "mcq", "question": "Đến cuối thế kỷ XIX, quốc gia duy nhất ở khu vực Đông Nam Á giữ được độc lập tương đối về chủ quyền là", "options": {"A": "Xiêm (Thái Lan).", "B": "Việt Nam.", "C": "In-đô-nê-xi-a.", "D": "Phi-lip-pin."}, "answer": "A", "explanation": "Xiêm là nước duy nhất giữ được độc lập tương đối."}, {"id": "mcq_46", "origNum": 45, "origLabel": "Câu 45", "type": "mcq", "question": "Sự đa dạng trong hình thức và phương pháp đấu tranh giành độc lập ở Đông Nam Á giai đoạn 1945 - 1975 chủ yếu do yếu tố nào quyết định?", "options": {"A": "Sự đồng nhất về trình độ phát triển kinh tế giữa các nước trong khu vực.", "B": "Thỏa thuận bảo hộ giữa các nước tư sản phương Tây với chính quyền bản xứ.", "C": "Bối cảnh lịch sử cụ thể và thái độ của thực dân cai trị ở từng quốc gia.", "D": "Sự can thiệp trực tiếp và duy nhất của Tổ chức Liên hợp quốc."}, "answer": "C", "explanation": "Bối cảnh cụ thể và thái độ của thực dân quyết định hình thức đấu tranh."}, {"id": "mcq_47", "origNum": 46, "origLabel": "Câu 46", "type": "mcq", "question": "Cuộc khởi nghĩa Lam Sơn (1418 - 1427) do ai khởi xướng và lãnh đạo chống lại quân xâm lược Minh?", "options": {"A": "Trần Hưng Đạo.", "B": "Lê Lợi và Nguyễn Trãi.", "C": "Hai Bà Trưng.", "D": "Lý Thường Kiệt."}, "answer": "B", "explanation": "Lê Lợi khởi xướng, lãnh đạo; Nguyễn Trãi là quân sư hàng đầu."}, {"id": "mcq_48", "origNum": 47, "origLabel": "Câu 47", "type": "mcq", "question": "Cuộc cải cách của vua Lê Thánh Tông được tiến hành trong bối cảnh lịch sử nào sau đây?", "options": {"A": "Nội bộ triều đình có nhiều mâu thuẫn, biến động.", "B": "Nền kinh tế sa sút, nạn đói diễn ra thường xuyên", "C": "Đất nước đứng trước nguy cơ bị nhà Minh xâm lược", "D": "Chế độ phong kiến lâm vào khủng hoảng trầm trọng"}, "answer": "A", "explanation": "Giữa thế kỉ XV, triều Lê sơ mâu thuẫn, phe phái, biến động."}, {"id": "mcq_49", "origNum": 48, "origLabel": "Câu 48", "type": "mcq", "question": "Công cuộc cải cách của Lê Thánh Tông được tiến hành trên mọi lĩnh vực, nhưng tập trung chủ yếu vào lĩnh vực", "options": {"A": "kinh tế.", "B": "giáo dục.", "C": "hành chính.", "D": "văn hóa."}, "answer": "C", "explanation": "Trọng tâm cải cách của Lê Thánh Tông là hành chính."}, {"id": "mcq_50", "origNum": 49, "origLabel": "Câu 49", "type": "mcq", "question": "Để quản lý đất nước, vua Lê Thánh Tông đã cho ban hành bộ luật nào sau đây?", "options": {"A": "Hình thư", "B": "Quốc triều hình luật.", "C": "Hình luật.", "D": "Hoàng Việt luật lệ."}, "answer": "B", "explanation": "Quốc triều hình luật (Luật Hồng Đức)."}, {"id": "mcq_51", "origNum": 50, "origLabel": "Câu 50", "type": "mcq", "question": "Trong lĩnh vực văn hóa, Lê Thánh Tông đặc biệt đề cao hệ tư tưởng", "options": {"A": "Phật giáo", "B": "Đạo giáo", "C": "Nho giáo", "D": "Thiên chúa giáo"}, "answer": "C", "explanation": "Nho giáo giữ địa vị độc tôn."}, {"id": "mcq_52", "origNum": 51, "origLabel": "Câu 51", "type": "mcq", "question": "Ban cấp ruộng đất ruộng đất cho quý tộc, quan lại cao cấp từ nhất phẩm đến tứ phẩm là nội dung chủ yếu của chính sách cải cách nào sau đây của vua Lê Thánh Tông?", "options": {"A": "Quân điền", "B": "Hạn điền", "C": "Hạn nô", "D": "Lộc điền"}, "answer": "D", "explanation": "Lộc điền là ruộng ban cấp cho quý tộc, quan lại cao cấp (từ tứ phẩm trở lên)."}, {"id": "mcq_53", "origNum": 52, "origLabel": "Câu 52", "type": "mcq", "question": "Ruộng đất công ở các làng xã thời Lê Thánh Tông được phân chia theo chế độ nào sau đây?", "options": {"A": "Điền trang.", "B": "Lộc điền.", "C": "Quân điền.", "D": "Hạn điền"}, "answer": "C", "explanation": "Ruộng công làng xã được chia theo phép quân điền."}, {"id": "mcq_54", "origNum": 53, "origLabel": "Câu 53", "type": "mcq", "question": "Thắng lợi của phong trào Tây Sơn cuối thế kỷ XVIII có đóng góp to lớn nào đối với lịch sử dân tộc Việt Nam?", "options": {"A": "Xóa bỏ ranh giới chia cắt đất nước, bước đầu tái thống nhất quốc gia và bảo vệ độc lập.", "B": "Thiết lập chế độ dân chủ cộng hòa đầu tiên ở khu vực Đông Nam Á.", "C": "Đánh bại hoàn toàn đế quốc Pháp, mở ra kỷ nguyên độc lập tự do.", "D": "Hoàn thành cuộc cải cách đất đai trên quy mô toàn quốc."}, "answer": "A", "explanation": "Tây Sơn bước đầu tái thống nhất đất nước và bảo vệ độc lập."}, {"id": "mcq_55", "origNum": 54, "origLabel": "Câu 54", "type": "mcq", "question": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) được thành lập vào thời gian nào?", "options": {"A": "Tháng 3 năm 1918.", "B": "Tháng 1 năm 1924.", "C": "Tháng 12 năm 1922.", "D": "Tháng 10 năm 1917."}, "answer": "C", "explanation": "Liên Xô thành lập tháng 12 - 1922."}, {"id": "mcq_56", "origNum": 55, "origLabel": "Câu 55", "type": "mcq", "question": "Cuộc khởi nghĩa Lam Sơn (1418 - 1427) do Lê Lợi lãnh đạo nổ ra nhằm mục tiêu", "options": {"A": "lật đổ chính quyền nhà Trần để thành lập triều đại mới.", "B": "chống lại chính sách hạn điền, hạn nô của Hồ Quý Ly.", "C": "đánh đuổi quân xâm lược Minh, khôi phục độc lập dân tộc.", "D": "đánh đuổi quân xâm lược Thanh, bảo vệ chủ quyền phía Bắc."}, "answer": "C", "explanation": "Mục tiêu là đánh đuổi quân Minh, khôi phục độc lập."}, {"id": "mcq_57", "origNum": 56, "origLabel": "Câu 56", "type": "mcq", "question": "Mục tiêu của việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là", "options": {"A": "chống lại sự tấn công của 14 nước đế quốc.", "B": "thực hiện hiệu quả chính sách kinh tế mới.", "C": "hợp tác, giúp đỡ lẫn nhau để cùng phát triển.", "D": "chống lại cuộc tấn công của phát xít Đức."}, "answer": "C", "explanation": "Liên bang thành lập để các nước hợp tác, giúp đỡ nhau cùng phát triển."}, {"id": "mcq_58", "origNum": 57, "origLabel": "Câu 57", "type": "mcq", "question": "Hành trình đi đến độc lập dân tộc của các quốc gia Đông Nam Á từ sau Chiến tranh thế giới thứ hai diễn ra", "options": {"A": "hoàn toàn bằng con đường đấu tranh vũ trang cách mạng phi lực lượng.", "B": "phong phú, đa dạng với nhiều hình thức và con đường khác nhau.", "C": "hoàn toàn bằng con đường thương lượng hòa bình với thực dân.", "D": "đồng loạt khởi nghĩa giành chính quyền trong cùng một ngày."}, "answer": "B", "explanation": "Con đường đấu tranh phong phú: vũ trang, chính trị, thương lượng…"}, {"id": "mcq_59", "origNum": 58, "origLabel": "Câu 58", "type": "mcq", "question": "Quốc gia nào ở châu Á tiến hành công cuộc cải cách mở cửa từ năm 1978 và đạt được những thành tựu to lớn về kinh tế - xã hội?", "options": {"A": "Nhật Bản.", "B": "Trung Quốc.", "C": "Triều Tiên.", "D": "Ấn Độ."}, "answer": "B", "explanation": "Trung Quốc cải cách mở cửa từ năm 1978."}, {"id": "mcq_60", "origNum": 59, "origLabel": "Câu 59", "type": "mcq", "question": "Sự kiện nào sau đây đánh dấu sự hình thành Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?", "options": {"A": "Thắng lợi của Cách mạng tháng Mười Nga năm 1917.", "B": "Công cuộc cải cách mở cửa đất nước bắt đầu năm 1978.", "C": "Sự sụp đổ của chế độ phát xít trong Chiến tranh thế giới thứ hai.", "D": "Đại hội các Xô viết toàn Nga lần thứ nhất thông qua Tuyên ngôn thành lập năm 1922."}, "answer": "D", "explanation": "⚠ Đề thiếu D ở câu này. Phương án đúng là dòng in lạc sau Câu 18: “D. Đại hội các Xô viết toàn Nga lần thứ nhất thông qua Tuyên ngôn thành lập năm 1922.” Chính xác về lịch sử là Đại hội Xô viết toàn Liên bang lần thứ nhất (tháng 12 - 1922). A, B, C đều sai."}, {"id": "mcq_61", "origNum": 60, "origLabel": "Câu 60", "type": "mcq", "question": "Cuộc cải cách của Hồ Quý Ly và triều Hồ tiến hành vào cuối thế kỷ XIV - đầu thế kỷ XV diễn ra trong bối cảnh nào?", "options": {"A": "Đất nước đang phát triển thịnh vượng dưới thời Hậu Lê.", "B": "Quân Pháp nổ súng xâm lược cửa biển Đà Nẵng.", "C": "Đất nước hoàn toàn thanh bình không có nguy cơ ngoại xâm.", "D": "Nhà Trần khủng hoảng suy thoái trầm trọng, xã hội nhiều bất ổn."}, "answer": "D", "explanation": "Cuối thế kỉ XIV, nhà Trần suy thoái, xã hội bất ổn."}], "tf": [{"id": "tf_1", "origNum": 1, "origLabel": "Câu 1 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau:", "passage": "Đại cáo bình Ngô là bài cáo được viết bằng chữ Hán, do Nguyễn Trãi soạn thảo năm 1428, thay lời Lê Lợi để tuyên cáo về việc đã giành thắng lợi trong cuộc khởi nghĩa Lam Sơn, khẳng định nền độc lập của quốc gia Đại Việt. Văn bản này vừa có giá trị đặc biệt đối với văn học, vừa giúp các nhà sử học tìm hiểu và trình bày lịch sử của cuộc khởi nghĩa Lam Sơn một cách sống động, chi tiết về thời gian, không gian, nhân vật và sự kiện", "source": "", "statements": [{"key": "a", "text": "Đại cáo bình Ngô là bài cáo được viết bằng chữ Hán vào thế kỉ XVI", "answer": false, "explanation": "Viết năm 1428, tức thế kỉ XV."}, {"key": "b", "text": "Đại cáo bình Ngô là tài liệu có giá trị lớn về lịch sử, văn học và tư tưởng", "answer": true, "explanation": "Đại cáo có giá trị về lịch sử, văn học, tư tưởng."}, {"key": "c", "text": "Cuộc khởi nghĩa Lam Sơn chỉ có thể được khôi phục qua Đại cáo bình Ngô", "answer": false, "explanation": "Còn nhiều nguồn sử liệu khác (chính sử, Lam Sơn thực lục, di tích…)."}, {"key": "d", "text": "Đại cáo bình Ngô là đối tượng nghiên cứu của một số ngành khoa học", "answer": true, "explanation": "Là đối tượng của Sử học, Văn học…"}]}, {"id": "tf_2", "origNum": 2, "origLabel": "Câu 2 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau đây:", "passage": "\"Việt Nam nằm ở vị trí địa chiến lược quan trọng tại khu vực Đông Nam Á, là cầu nối giữa Đông Nam Á lục địa và Đông Nam Á hải đảo, nằm trên các tuyến đường giao thương hàng hải quốc tế quan trọng. Chính vì vậy, trong suốt chiều dài lịch sử, Việt Nam luôn phải đối mặt với nhiều cuộc chiến tranh xâm lược từ các đế quốc bang giao bên ngoài. Tuy nhiên, bằng truyền thống yêu nước và nghệ thuật quân sự độc đáo, dân tộc Việt Nam đã tiến hành nhiều cuộc chiến tranh bảo vệ Tổ quốc thắng lợi oanh liệt, bảo vệ vững chắc độc lập dân tộc.\"", "source": "", "statements": [{"key": "a", "text": "Việt Nam có vị trí địa chiến lược quan trọng, là cầu nối giao thương giữa Đông Nam Á lục địa và Đông Nam Á hải đảo.", "answer": true, "explanation": "Đúng với đoạn tư liệu."}, {"key": "b", "text": "Vị trí địa chiến lược là nguyên nhân duy nhất khiến Việt Nam luôn trở thành đối tượng xâm lược của các thế lực bên ngoài.", "answer": false, "explanation": "Vị trí địa lí là một nguyên nhân, không phải duy nhất."}, {"key": "c", "text": "Bài học về phát huy sức mạnh đại đoàn kết toàn dân tộc từ các cuộc chiến tranh bảo vệ Tổ quốc vẫn còn nguyên giá trị cốt lõi hiện nay.", "answer": true, "explanation": "Đại đoàn kết vẫn là bài học cốt lõi."}, {"key": "d", "text": "Sự thất bại của nhà Hồ trước quân Minh đã chứng minh chiến thuật phòng thủ thụ động kiên cố luôn mang lại thắng lợi quyết định.", "answer": false, "explanation": "Nhà Hồ thất bại chứng tỏ phòng thủ bị động không bảo đảm thắng lợi."}]}, {"id": "tf_3", "origNum": 3, "origLabel": "Câu 3 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau đây:", "passage": "“Đến năm 1922, nước Nga Xô viết và các nước cộng hòa Xô viết đồng minh có sự phát triển không đồng đều về kinh tế, văn hóa, chính trị. Trong khi Nga là nước có nền kinh tế công nghiệp tương đối phát triển (nhờ thực hiện chính sách Kinh tế mới), các nước khác vẫn trong tình trạng nông nghiệp lạc hậu. Các nước cộng hòa Xô viết cũng chưa có sự thống nhất về các chính sách phát triển kinh tế, văn hóa, giáo dục,… Điều đó đặt ra yêu cầu phải hợp tác, giúp đỡ lẫn nhau để cùng phát triển”", "source": "(Sách giáo khoa Lịch sử 11, Bộ Cánh diều, tr.21)", "statements": [{"key": "a", "text": "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1922 trong bối cảnh kinh tế nước Nga và các nước Xô viết khác có sự phát triển tương đối đồng đều", "answer": false, "explanation": "Tư liệu nêu rõ các nước phát triển không đồng đều."}, {"key": "b", "text": "Một trong những nguyên nhân thúc đẩy sự thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết là do nhu cầu hợp tác, giúp đỡ nhau để cùng phát triển", "answer": true, "explanation": "Đoạn tư liệu nêu yêu cầu hợp tác, giúp đỡ nhau."}, {"key": "c", "text": "Trước khi thành lập Liên bang Xô viết, các nước cộng hòa Xô viết đã có sự thống nhất bước đầu về các chính sách phát triển", "answer": false, "explanation": "Các nước chưa thống nhất về chính sách phát triển."}, {"key": "d", "text": "Năm 1922, kinh tế nước Nga phát triển là do thực hiện chính sách Kinh tế mới do lê – nin đề xướng", "answer": true, "explanation": "Đoạn tư liệu ghi rõ nhờ Chính sách kinh tế mới, do Lê-nin đề xướng năm 1921."}]}, {"id": "tf_4", "origNum": 4, "origLabel": "Câu 4 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau đây:", "passage": "\"Nghệ thuật quân sự trong các cuộc chiến tranh bảo vệ Tổ quốc của dân tộc Việt Nam nổi bật với tư tưởng chủ đạo là lấy nhỏ đánh lớn, lấy ít địch nhiều, lấy yếu chống mạnh. Các triều đại Lý, Trần, Tây Sơn đã vận dụng linh hoạt các chiến thuật độc đáo như 'tiên phát chế nhân' của Lý Thường Kiệt, 'Vườn không nhà trống' và tác chiến trên sông nước của nhà Trần, đánh thần tốc nhanh gọn của Quang Trung - Tây Sơn, tạo nên những chiến công lẫy lừng trong lịch sử.\"", "source": "", "statements": [{"key": "a", "text": "Cuộc kháng chiến chống quân Mông - Nguyên thời Trần nổi tiếng với việc thực hiện kế sách 'Vườn không nhà trống'.", "answer": true, "explanation": "Nhà Trần nhiều lần thực hiện “vườn không nhà trống” chống Mông - Nguyên."}, {"key": "b", "text": "Nghệ thuật quân sự 'Lấy ít địch nhiều, lấy yếu chống mạnh' thể hiện triết lý lấy dân làm gốc và phát huy sức mạnh tổng hợp.", "answer": true, "explanation": "Lấy ít địch nhiều dựa trên sức mạnh của dân và sức mạnh tổng hợp."}, {"key": "c", "text": "Trận chiến trên sông Bạch Đằng năm 938 của Ngô Quyền và năm 1288 của Trần Hưng Đạo đều tận dụng quy luật thủy triều để tiêu diệt địch.", "answer": true, "explanation": "Cả hai trận đều lợi dụng thuỷ triều, dùng cọc gỗ."}, {"key": "d", "text": "Xây dựng tuyến phòng thủ thụ động cố định là phương thức tác chiến xuyên suốt của tất cả các cuộc kháng chiến thắng lợi trong lịch sử.", "answer": false, "explanation": "Truyền thống là chủ động, linh hoạt, tiến công; không phải phòng thủ thụ động."}]}, {"id": "tf_5", "origNum": 5, "origLabel": "Câu 5 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau đây:", "passage": "Triều Hồ quá chú trọng vào việc xây dựng các phòng tuyến quân sự và lực lượng quân đội chính quy. Trong chiến đấu (chống quân Minh xâm lược), chủ yếu phòng ngự, cố thủ trong các thành Đa Bang, Đông Đô (Hà Nội), Tây Đô (Thanh Hóa).\nTriều Nguyễn không có đường lối kháng chiến đúng đắn lại thiên về chủ hòa. Các phong trào kháng chiến chống Pháp của nhân dân ta tuy diễn ra quyết liệt nhưng thiếu sự lãnh đạo thống nhất của triều đình", "source": "", "statements": [{"key": "a", "text": "Đoạn trích cung cấp thông tin về quá trình kháng chiến chống quân Minh của triều Hồ và kháng chiến chống thực dân Pháp của triều Nguyễn", "answer": true, "explanation": "Đoạn trích nói về cả hai cuộc kháng chiến."}, {"key": "b", "text": "Một trong những nguyên nhân dẫn đến thất bại trong kháng chiến chống Pháp của triều Nguyễn là do triều đình không lãnh đạo nhân dân kháng chiến ngay từ đầu", "answer": false, "explanation": "Năm 1858 triều Nguyễn có tổ chức chống Pháp; hạn chế là đường lối sai, thiên về chủ hoà."}, {"key": "c", "text": "Triều Hồ chú trọng xây dựng các phòng tuyến quân sự kiên cố nhưng lại không kiên quyết chống quân Minh nên đã nhanh chóng thất bại", "answer": false, "explanation": "Nhà Hồ có kiên quyết kháng chiến; thất bại do đường lối phòng ngự bị động, không được lòng dân."}, {"key": "d", "text": "Từ thế kỉ XI đến thế kỉ XIX, có hai triều đại phong kiến Việt Nam đã thất bại trong cuộc kháng chiến chống ngoại xâm, để nước ta rơi vào ách thống trị của ngoại bang", "answer": true, "explanation": "Đó là triều Hồ và triều Nguyễn."}]}, {"id": "tf_6", "origNum": 6, "origLabel": "Câu 6 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau đây:", "passage": "\"Phong trào Tây Sơn phát triển từ một cuộc khởi nghĩa nông dân ở làng Tây Sơn (Bình Định) đã vươn lên thành một phong trào giải phóng dân tộc quy mô lớn. Dưới sự lãnh đạo tài tình của Nguyễn Huệ - Quang Trung, phong trào Tây Sơn không chỉ lật đổ các tập đoàn phong kiến chia cắt đất nước (Nguyễn, Trịnh, Lê) mà còn đánh tan 5 vạn quân Xiêm (1785) và 29 vạn quân Thanh (1789), bảo vệ vững chắc độc lập chủ quyền.\"", "source": "", "statements": [{"key": "a", "text": "Phong trào Tây Sơn vừa hoàn thành nhiệm vụ lật đổ các tập đoàn phong kiến vừa hoàn thành nhiệm vụ bảo vệ độc lập dân tộc.", "answer": true, "explanation": "Đúng với hai nhiệm vụ Tây Sơn đã thực hiện."}, {"key": "b", "text": "Trận Rạch Gầm - Xoài Mút (1785) là một trong những trận thủy chiến danh tiếng đánh tan quân xâm lược Xiêm.", "answer": true, "explanation": "Đây là trận thuỷ chiến tiêu biểu."}, {"key": "c", "text": "Chiến thắng Ngọc Hồi - Đống Đa năm 1789 thể hiện đỉnh cao nghệ thuật tác chiến thần tốc, táo bạo của Quang Trung.", "answer": true, "explanation": "Thần tốc, bất ngờ, táo bạo."}, {"key": "d", "text": "Sức mạnh bùng nổ của phong trào Tây Sơn chỉ bắt nguồn từ sự viện trợ vũ khí hiện đại của các nước tư sản phương Tây.", "answer": false, "explanation": "Sức mạnh chủ yếu từ sự ủng hộ của nhân dân và tài lãnh đạo."}]}, {"id": "tf_7", "origNum": 7, "origLabel": "Câu 7 (Đ/S)", "type": "tf", "intro": "Cho đoạn tư liệu sau:", "passage": "'Việt Nam nằm ở cầu nối giữa Đông Nam Á lục địa và Đông Nam Á hải đảo, trên ngã tư đường giao lưu quốc tế. Vị trí đó khiến Việt Nam luôn là địa bàn cạnh tranh ảnh hưởng của các nước lớn và là mục tiêu xâm lược của nhiều thế lực ngoại xâm trong lịch sử.'", "source": "", "statements": [{"key": "a", "text": "Vị trí địa chiến lược là một trong những nguyên nhân khiến Việt Nam thường xuyên phải tiến hành các cuộc chiến tranh bảo vệ Tổ quốc.", "answer": true, "explanation": "Đúng với đoạn tư liệu."}, {"key": "b", "text": "Các cuộc kháng chiến thắng lợi tiêu biểu như kháng chiến chống Tống, Nguyên, Mông, Minh, Thanh đều thể hiện nghệ thuật quân sự độc đáo.", "answer": true, "explanation": "Nghệ thuật quân sự độc đáo là điểm chung. Lưu ý: “chống Minh” thắng lợi phải hiểu là khởi nghĩa Lam Sơn, không phải kháng chiến của nhà Hồ."}, {"key": "c", "text": "Cuộc kháng chiến chống quân Minh của nhà Hồ thất bại là do vị trí địa lý của Việt Nam không thuận lợi cho phòng thủ.", "answer": false, "explanation": "Thất bại chủ yếu do sai lầm về đường lối và không đoàn kết được toàn dân."}, {"key": "d", "text": "Bài học về phát huy sức mạnh khối đại đoàn kết toàn dân trong lịch sử kháng chiến vẫn còn nguyên giá trị trong công cuộc bảo vệ chủ quyền hiện nay.", "answer": true, "explanation": "Bài học còn nguyên giá trị."}]}, {"id": "tf_8", "origNum": 8, "origLabel": "Câu 8 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau:", "passage": "“Vào sáng ngày mồng 5 Tết, tiếng súng nổ liên hồi ở mạn tây nam làm Tôn Sĩ Nghị tỉnh giấc. Đồn Ngọc Hồi đã bị tấn công. Đang lo lắng hướng về phía đó đợi tin, Tôn Sĩ Nghị bỗng thấy lửa rực cháy ở phía Đống Đa và tiếng quân ta hò reo ngày càng gần. Y hốt hoảng, không còn biết xử trí sao nữa, đành nhảy lên “ngựa không kịp đóng yên, người không kịp mặc áo giáp” cùng một số tùy tùng chạy qua cầu phao, vượt sông Hồng lên mạn bắc. Quân sĩ thấy tướng đã chạy, bèn hùa nhau chạy theo chen chúc vượt qua cầu”", "source": "(Trương Hữu Quýnh, Đinh Xuân Lâm, Lê Mậu Hãn, Đại cương lịch sử Việt Nam toàn tập, NXB Giáo dục, Hà Nội, 2008, tr. 42 – 423)", "statements": [{"key": "a", "text": "Đoạn trích phản ánh thắng lợi của nghĩa quân Lam Sơn trong cuộc kháng chiến chống quân Thanh", "answer": false, "explanation": "Đây là phong trào Tây Sơn, không phải nghĩa quân Lam Sơn."}, {"key": "b", "text": "Thắng lợi quân sự được nhắc đến trong đoạn trích diễn ra ở Ngọc Hồi, Đống Đa", "answer": true, "explanation": "Đoạn trích nhắc đồn Ngọc Hồi và Đống Đa."}, {"key": "c", "text": "Tôn Sĩ Nghị là vị tướng chỉ huy của quân ta trong cuộc kháng chiến chống quân Thanh", "answer": false, "explanation": "Tôn Sĩ Nghị là tướng chỉ huy quân Thanh."}, {"key": "d", "text": "Đoạn trích chủ yếu nhằm phản ánh tinh thần đoàn kết của quân ta trong các trận quyến chiến chiến lược với kẻ thù", "answer": false, "explanation": "Đoạn trích chủ yếu phản ánh sự thảm bại, tháo chạy của quân Thanh."}]}, {"id": "tf_9", "origNum": 9, "origLabel": "Câu 9 (Đ/S)", "type": "tf", "intro": "Cho đoạn tư liệu sau:", "passage": "'Khởi nghĩa Lam Sơn (1418 - 1427) và phong trào Tây Sơn (cuối thế kỷ XVIII) là hai sự kiện tiêu biểu thể hiện tinh thần quật khởi và nghệ thuật quân sự đặc sắc của dân tộc Việt Nam.'", "source": "", "statements": [{"key": "a", "text": "Khởi nghĩa Lam Sơn phát triển từ một cuộc khởi nghĩa địa phương thành cuộc chiến tranh giải phóng dân tộc quy mô toàn quốc.", "answer": true, "explanation": "Từ Lam Sơn (Thanh Hoá) lan rộng ra cả nước."}, {"key": "b", "text": "Nguyễn Trãi đã đóng góp tư tưởng 'Nhân nghĩa' và chiến lược 'Tâm công' (đánh vào lòng người) trong khởi nghĩa Lam Sơn.", "answer": true, "explanation": "Đúng vai trò của Nguyễn Trãi."}, {"key": "c", "text": "Phong trào Tây Sơn vừa hoàn thành nhiệm vụ lật đổ các tập đoàn phong kiến chia cắt đất nước, vừa hoàn thành xuất sắc nhiệm vụ bảo vệ độc lập dân tộc.", "answer": true, "explanation": "Đúng với hai đóng góp lớn của Tây Sơn."}, {"key": "d", "text": "Nghệ thuật quân sự nổi bật nhất của Quang Trung - Nguyễn Huệ trong trận Ngọc Hồi - Đống Đa là phòng thủ kiên cố, tiêu hao sinh lực địch lâu dài.", "answer": false, "explanation": "Nổi bật là tiến công thần tốc, bất ngờ, không phải phòng thủ."}]}, {"id": "tf_10", "origNum": 10, "origLabel": "Câu 10 (Đ/S)", "type": "tf", "intro": "Đọc đoạn tư liệu sau đây:", "passage": "“Liên Xô, nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra có sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật, chẳng những bảo vệ được Nhà nước Xô viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”", "source": "(Sách giáo khoa Lịch sử 11, Bộ Cánh diều, tr.22)", "statements": [{"key": "a", "text": "Liên Xô là một trong những nhà nước chuyên chính vô sản đầu tiên trên thế giới", "answer": true, "explanation": "Đoạn tư liệu gọi Liên Xô là nhà nước chuyên chính vô sản đầu tiên, nên “một trong những” được chấp nhận là đúng."}, {"key": "b", "text": "Nhà nước Liên Xô bắt đầu tỏ ra có sức mạnh phi thường từ sau khi đánh bại phát xít", "answer": false, "explanation": "Liên Xô tỏ ra có sức mạnh ngay từ khi mới thành lập."}, {"key": "c", "text": "Việc Liên Xô đánh thắng phát xít đã tạo điều kiện cho nhiều nước khác đứng lên tự giải phóng", "answer": true, "explanation": "Thắng lợi chống phát xít tạo điều kiện cho nhiều nước giải phóng."}, {"key": "d", "text": "Đoạn trích đã tóm tắt quá trình thành lập Liên bang cộng hòa xã hội chủ nghĩa Xô viết", "answer": false, "explanation": "Đoạn trích nói về sức mạnh, chiến công, không nói quá trình thành lập."}]}, {"id": "tf_11", "origNum": 11, "origLabel": "Câu 11 (Đ/S)", "type": "tf", "intro": "Cho đoạn tư liệu sau:", "passage": "'Cuộc cải cách của Hồ Quý Ly diễn ra toàn diện trên các lĩnh vực kinh tế, xã hội, quân sự, văn hóa, giáo dục vào cuối thế kỷ XIV - đầu thế kỷ XV.'", "source": "", "statements": [{"key": "a", "text": "Cải cách của Hồ Quý Ly nhằm giải quyết khủng hoảng kinh tế - xã hội cuối thời Trần và tăng cường quyền lực nhà nước trung ương tập quyền.", "answer": true, "explanation": "Đúng mục tiêu cải cách."}, {"key": "b", "text": "Việc dùng chữ Nôm trong văn bản hành chính và dịch sách chữ Hán sang chữ Nôm thể hiện ý thức tự cường dân tộc sâu sắc.", "answer": true, "explanation": "Đề cao chữ Nôm thể hiện ý thức tự cường dân tộc."}, {"key": "c", "text": "Cải cách của Hồ Quý Ly đã hoàn toàn thành công và giúp triều Hồ đánh bại quân xâm lược Minh năm 1407.", "answer": false, "explanation": "Cải cách còn hạn chế; nhà Hồ thất bại năm 1407."}, {"key": "d", "text": "Bài học từ sự thất bại của cải cách Hồ Quý Ly là muốn cải cách thành công phải xuất phát từ lợi ích của nhân dân và dựa vào sức mạnh của toàn dân.", "answer": true, "explanation": "Bài học “lấy dân làm gốc”."}]}]};
+    const ALL_QUESTIONS = [...RAW_DATA.mcq, ...RAW_DATA.tf];
+    const QUESTION_MAP = Object.fromEntries(ALL_QUESTIONS.map(q => [q.id, q]));
+
+    const STORE_KEY = 'ls11_speed_quiz_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function loadPrefs() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        return {
+          theme: s.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+          mode: s.mode || 'all',
+          autoNext: typeof s.autoNext === 'boolean' ? s.autoNext : true,
+          shuffleOpts: typeof s.shuffleOpts === 'boolean' ? s.shuffleOpts : true,
+          studyMode: typeof s.studyMode === 'boolean' ? s.studyMode : false,
+          starred: Array.isArray(s.starred) ? s.starred : [],
+          wrongIds: Array.isArray(s.wrongIds) ? s.wrongIds : []
+        };
+      } catch (e) {
+        return {
+          theme: 'light',
+          mode: 'all',
+          autoNext: true,
+          shuffleOpts: true,
+          studyMode: false,
+          starred: [],
+          wrongIds: []
+        };
+      }
+    }
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          theme: state.theme,
+          mode: state.mode,
+          autoNext: state.autoNext,
+          shuffleOpts: state.shuffleOpts,
+          studyMode: state.studyMode,
+          starred: [...state.starred],
+          wrongIds: [...state.wrongIds]
+        }));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    const prefs = loadPrefs();
+    const state = {
+      theme: prefs.theme,
+      mode: ['all', 'mcq', 'tf', 'wrong', 'star'].includes(prefs.mode) ? prefs.mode : 'all',
+      autoNext: prefs.autoNext,
+      shuffleOpts: prefs.shuffleOpts,
+      studyMode: prefs.studyMode,
+      starred: new Set(prefs.starred.filter(id => QUESTION_MAP[id])),
+      wrongIds: new Set(prefs.wrongIds.filter(id => QUESTION_MAP[id])),
+      deck: [],
+      optOrders: {},   // id -> ['A','B','C','D'] shuffled
+      answers: {},     // id -> string (for mcq: picked original letter) OR object {a: bool, b: bool...} (for tf)
+      index: 0,
+      finished: false,
+      streak: 0,
+      bestStreak: 0,
+      autoTimer: null,
+      toastTimer: null
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('icon-sun').classList.toggle('hidden', state.theme === 'dark');
+      $('icon-moon').classList.toggle('hidden', state.theme !== 'dark');
+      const mc = $('meta-theme-color');
+      if (mc) mc.setAttribute('content', state.theme === 'dark' ? '#0b1120' : '#f3f6fc');
+    }
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function clearAutoTimer() {
+      if (state.autoTimer) {
+        clearTimeout(state.autoTimer);
+        state.autoTimer = null;
+      }
+    }
+
+    function getPool(mode) {
+      if (mode === 'mcq') return RAW_DATA.mcq;
+      if (mode === 'tf') return RAW_DATA.tf;
+      if (mode === 'wrong') return ALL_QUESTIONS.filter(q => state.wrongIds.has(q.id));
+      if (mode === 'star') return ALL_QUESTIONS.filter(q => state.starred.has(q.id));
+      return ALL_QUESTIONS;
+    }
+
+    function buildDeck(mode, notifyText) {
+      clearAutoTimer();
+      state.mode = mode;
+      const pool = getPool(mode);
+      state.deck = shuffleArray(pool);
+      state.optOrders = {};
+      state.deck.forEach(q => {
+        if (q.type === 'mcq') {
+          state.optOrders[q.id] = state.shuffleOpts ? shuffleArray(LETTERS) : LETTERS.slice();
+        }
+      });
+      state.answers = {};
+      state.index = 0;
+      state.finished = false;
+      state.streak = 0;
+      savePrefs();
+      render();
+      if (notifyText) showToast(notifyText);
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = state.answers[q.id];
+      if (!ans) return false;
+      if (q.type === 'mcq') return true;
+      return q.statements.every(s => typeof ans[s.key] === 'boolean');
+    }
+
+    function getQuestionStatus(q) {
+      const ans = state.answers[q.id];
+      if (!ans) return 'unanswered';
+      if (q.type === 'mcq') return ans === q.answer ? 'ok' : 'bad';
+      const keys = q.statements.map(s => s.key);
+      const done = keys.every(k => typeof ans[k] === 'boolean');
+      if (!done) return 'unanswered';
+      return q.statements.every(s => ans[s.key] === s.answer) ? 'ok' : 'bad';
+    }
+
+    function computeStats() {
+      let doneQ = 0;
+      let okCount = 0;
+      let badCount = 0;
+      let totalItems = 0;
+      state.deck.forEach(q => {
+        const ans = state.answers[q.id];
+        if (q.type === 'mcq') {
+          totalItems += 1;
+          if (ans) {
+            doneQ += 1;
+            if (ans === q.answer) okCount += 1;
+            else badCount += 1;
+          }
+        } else {
+          totalItems += q.statements.length;
+          if (ans) {
+            const answeredAll = q.statements.every(s => typeof ans[s.key] === 'boolean');
+            if (answeredAll) doneQ += 1;
+            q.statements.forEach(s => {
+              if (typeof ans[s.key] === 'boolean') {
+                if (ans[s.key] === s.answer) okCount += 1;
+                else badCount += 1;
+              }
+            });
+          }
+        }
+      });
+      return { doneQ, totalQ: state.deck.length, okCount, badCount, totalItems };
+    }
+
+    function updateHeader() {
+      $('cnt-all').textContent = ALL_QUESTIONS.length;
+      $('cnt-mcq').textContent = RAW_DATA.mcq.length;
+      $('cnt-tf').textContent = RAW_DATA.tf.length;
+      $('cnt-wrong').textContent = state.wrongIds.size;
+      $('cnt-star').textContent = state.starred.size;
+
+      document.querySelectorAll('.pill[data-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === state.mode);
+      });
+
+      $('toggle-auto').classList.toggle('on', state.autoNext);
+      $('toggle-shuf-opt').classList.toggle('on', state.shuffleOpts);
+      $('toggle-study').classList.toggle('on', state.studyMode);
+
+      const st = computeStats();
+      $('stat-progress').textContent = `${st.doneQ}/${st.totalQ}`;
+      $('stat-correct').textContent = `✓ ${st.okCount}`;
+      $('stat-wrong').textContent = `✗ ${st.badCount}`;
+      $('stat-streak').textContent = `🔥 ${state.streak}`;
+
+      const pct = st.totalQ ? Math.round((st.doneQ / st.totalQ) * 100) : 0;
+      $('progress-fill').style.width = `${pct}%`;
+
+      const bottomBar = $('bottom-bar');
+      if (state.finished || state.deck.length === 0) {
+        bottomBar.classList.add('hidden');
+      } else {
+        bottomBar.classList.remove('hidden');
+        $('btn-prev').disabled = state.index === 0;
+        $('btn-jump').textContent = `${state.index + 1} / ${state.deck.length}`;
+        const isLast = state.index === state.deck.length - 1;
+        $('btn-next').textContent = isLast ? 'Hoàn thành ✓' : 'Tiếp →';
+      }
+    }
+
+    function renderEmptyState() {
+      const label = state.mode === 'wrong'
+        ? 'Bạn chưa có câu sai nào để ôn lại!'
+        : 'Bạn chưa đánh dấu câu nào!';
+      const desc = state.mode === 'wrong'
+        ? 'Khi làm sai một câu, hệ thống sẽ tự lưu vào đây để bạn luyện lại.'
+        : 'Bấm biểu tượng ngôi sao ⭐ ở góc trên câu hỏi để lưu câu khó.';
+      return `
+        <div class="card summary-card">
+          <div style="font-size:38px;margin-bottom:8px;">${state.mode === 'wrong' ? '🎉' : '⭐'}</div>
+          <h2 style="margin:0 0 6px;font-size:19px;">${label}</h2>
+          <p style="margin:0 0 18px;color:var(--text-subtle);font-size:14.5px;">${desc}</p>
+          <div class="summary-actions">
+            <button type="button" class="action-btn primary" id="btn-empty-all">Ôn tất cả 72 câu</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const st = computeStats();
+      const answeredItems = st.okCount + st.badCount;
+      const pct = answeredItems ? Math.round((st.okCount / answeredItems) * 100) : 0;
+      const wrongInSession = state.deck.filter(q => getQuestionStatus(q) === 'bad').length;
+      return `
+        <div class="card summary-card">
+          <div class="score-ring">
+            <div class="score-pct">${pct}%</div>
+            <div class="score-sub">chính xác</div>
+          </div>
+          <h2 style="margin:0 0 4px;font-size:21px;">Hoàn thành lượt ôn!</h2>
+          <p style="margin:0;color:var(--text-subtle);font-size:14px;">
+            ${pct >= 90 ? 'Rất chắc bài! Giữ vững phong độ.' : pct >= 70 ? 'Khá tốt! Ôn lại các câu sai để nhớ sâu hơn.' : 'Cứ làm lại lượt nữa là nhớ ngay thôi.'}
+          </p>
+          <div class="summary-grid">
+            <div class="summary-stat">
+              <div class="val stat-ok">${st.okCount}</div>
+              <div class="lbl">Ý/câu đúng</div>
+            </div>
+            <div class="summary-stat">
+              <div class="val stat-bad">${st.badCount}</div>
+              <div class="lbl">Ý/câu sai</div>
+            </div>
+            <div class="summary-stat">
+              <div class="val stat-streak">${state.bestStreak}</div>
+              <div class="lbl">Chuỗi đúng nhất</div>
+            </div>
+          </div>
+          <div class="summary-actions">
+            <button type="button" class="action-btn primary" id="btn-restart-shuffle">Đảo đề &amp; Làm lại</button>
+            ${state.wrongIds.size > 0 ? `<button type="button" class="action-btn danger" id="btn-retry-wrong">Ôn lại câu sai (${state.wrongIds.size})</button>` : ''}
+            ${wrongInSession === 0 && state.mode === 'wrong' ? `<button type="button" class="action-btn" id="btn-back-all">Về tất cả 72 câu</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMCQ(q) {
+      const order = state.optOrders[q.id] || LETTERS;
+      const picked = state.answers[q.id];
+      const revealed = Boolean(picked) || state.studyMode;
+      const isStarred = state.starred.has(q.id);
+      const isCorrect = picked === q.answer;
+      const correctDisplayIdx = order.indexOf(q.answer);
+      const correctDisplayLetter = LETTERS[correctDisplayIdx];
+
+      const optsHtml = order.map((origKey, i) => {
+        const dispLetter = LETTERS[i];
+        let cls = 'opt-btn';
+        if (revealed) {
+          if (origKey === q.answer) cls += ' correct';
+          else if (picked === origKey) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        return `
+          <button type="button" class="${cls}" data-orig-key="${origKey}" ${picked || state.studyMode ? 'disabled' : ''}>
+            <span class="opt-key">${dispLetter}</span>
+            <span class="opt-text">${escapeHtml(q.options[origKey])}</span>
+          </button>
+        `;
+      }).join('');
+
+      let explainHtml = '';
+      if (revealed) {
+        const title = state.studyMode && !picked
+          ? `Đáp án đúng: ${correctDisplayLetter}`
+          : (isCorrect ? `Chính xác! (${correctDisplayLetter})` : `Sai rồi · Đáp án đúng là ${correctDisplayLetter}`);
+        explainHtml = `
+          <div class="explain-box ${picked && !isCorrect ? 'is-wrong' : ''}">
+            <div class="explain-title">${escapeHtml(title)}</div>
+            <div>${escapeHtml(q.explanation)}</div>
+            ${picked && isCorrect && state.autoNext && state.index < state.deck.length - 1 ? '<div class="auto-hint">⚡ Tự động chuyển câu tiếp theo...</div>' : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div class="q-badges">
+              <span class="q-tag">Trắc nghiệm</span>
+              <span class="q-orig">${escapeHtml(q.origLabel)}</span>
+            </div>
+            <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" id="btn-star" title="Đánh dấu câu khó (S)" aria-label="Đánh dấu câu hỏi">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="${isStarred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+          </div>
+          <h2 class="q-text">${escapeHtml(q.question)}</h2>
+          <div class="options-list">${optsHtml}</div>
+          ${explainHtml}
+        </article>
+      `;
+    }
+
+    function renderTF(q) {
+      const ans = state.answers[q.id] || {};
+      const isStarred = state.starred.has(q.id);
+      const allDone = q.statements.every(s => typeof ans[s.key] === 'boolean');
+
+      const stHtml = q.statements.map(s => {
+        const picked = ans[s.key];
+        const hasPicked = typeof picked === 'boolean';
+        const show = hasPicked || state.studyMode;
+        const ok = picked === s.answer;
+        let itemCls = 'tf-item';
+        if (hasPicked) itemCls += ok ? ' state-ok' : ' state-bad';
+        else if (state.studyMode) itemCls += ' state-ok';
+
+        const tCls = ['tf-btn'];
+        const fCls = ['tf-btn'];
+        if (hasPicked) {
+          if (picked === true) tCls.push(ok ? 'picked-ok' : 'picked-bad');
+          else fCls.push(ok ? 'picked-ok' : 'picked-bad');
+          if (!ok) {
+            if (s.answer === true) tCls.push('reveal-ok');
+            else fCls.push('reveal-ok');
+          }
+        } else if (state.studyMode) {
+          if (s.answer === true) tCls.push('picked-ok');
+          else fCls.push('picked-ok');
+        }
+
+        return `
+          <div class="${itemCls}">
+            <div class="tf-top">
+              <div class="tf-statement"><span class="tf-letter">${s.key})</span>${escapeHtml(s.text)}</div>
+              <div class="tf-btns">
+                <button type="button" class="${tCls.join(' ')}" data-tf-key="${s.key}" data-tf-val="true" ${hasPicked || state.studyMode ? 'disabled' : ''}>Đúng</button>
+                <button type="button" class="${fCls.join(' ')}" data-tf-key="${s.key}" data-tf-val="false" ${hasPicked || state.studyMode ? 'disabled' : ''}>Sai</button>
+              </div>
+            </div>
+            ${show ? `
+              <div class="tf-explain">
+                <strong class="${s.answer ? 'ans-ok' : 'ans-bad'}">→ ${s.answer ? 'ĐÚNG' : 'SAI'}.</strong>
+                ${escapeHtml(s.explanation)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const sourceHtml = q.source ? `<span class="passage-source">${escapeHtml(q.source)}</span>` : '';
+
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div class="q-badges">
+              <span class="q-tag tf">Đúng / Sai</span>
+              <span class="q-orig">${escapeHtml(q.origLabel)}</span>
+            </div>
+            <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" id="btn-star" title="Đánh dấu câu khó (S)" aria-label="Đánh dấu câu hỏi">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="${isStarred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+          </div>
+          <h2 class="q-text" style="margin-bottom:10px;">${escapeHtml(q.intro)}</h2>
+          ${q.passage ? `<div class="passage-box">${escapeHtml(q.passage)}${sourceHtml}</div>` : ''}
+          <div class="tf-list">${stHtml}</div>
+          ${allDone && q.statements.every(s => ans[s.key] === s.answer) && state.autoNext && state.index < state.deck.length - 1 ? '<div class="auto-hint">⚡ Cả 4 ý đều đúng! Tự chuyển câu tiếp...</div>' : ''}
+        </article>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const main = $('main-area');
+
+      if (state.deck.length === 0) {
+        main.innerHTML = renderEmptyState();
+        const b = $('btn-empty-all');
+        if (b) b.addEventListener('click', () => buildDeck('all', 'Đã tải tất cả 72 câu'));
+        return;
+      }
+
+      if (state.finished) {
+        main.innerHTML = renderSummary();
+        const rs = $('btn-restart-shuffle');
+        if (rs) rs.addEventListener('click', () => buildDeck(state.mode, 'Đã đảo đề mới!'));
+        const rw = $('btn-retry-wrong');
+        if (rw) rw.addEventListener('click', () => buildDeck('wrong', 'Đang ôn lại các câu sai'));
+        const ba = $('btn-back-all');
+        if (ba) ba.addEventListener('click', () => buildDeck('all', 'Đã tải tất cả 72 câu'));
+        return;
+      }
+
+      const q = state.deck[state.index];
+      main.innerHTML = q.type === 'mcq' ? renderMCQ(q) : renderTF(q);
+
+      const starBtn = $('btn-star');
+      if (starBtn) starBtn.addEventListener('click', toggleStarCurrent);
+
+      if (q.type === 'mcq') {
+        main.querySelectorAll('.opt-btn[data-orig-key]').forEach(btn => {
+          btn.addEventListener('click', () => answerMCQ(q, btn.dataset.origKey));
+        });
+      } else {
+        main.querySelectorAll('.tf-btn[data-tf-key]').forEach(btn => {
+          btn.addEventListener('click', () => answerTF(q, btn.dataset.tfKey, btn.dataset.tfVal === 'true'));
+        });
+      }
+    }
+
+    function answerMCQ(q, origKey) {
+      if (state.answers[q.id] || state.studyMode) return;
+      clearAutoTimer();
+      state.answers[q.id] = origKey;
+      const isCorrect = origKey === q.answer;
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+        state.wrongIds.delete(q.id);
+      } else {
+        state.streak = 0;
+        state.wrongIds.add(q.id);
+      }
+      savePrefs();
+      render();
+
+      if (isCorrect && state.autoNext && state.index < state.deck.length - 1) {
+        state.autoTimer = setTimeout(() => {
+          state.index += 1;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 780);
+      }
+    }
+
+    function answerTF(q, key, val) {
+      if (state.studyMode) return;
+      clearAutoTimer();
+      if (!state.answers[q.id]) state.answers[q.id] = {};
+      if (typeof state.answers[q.id][key] === 'boolean') return;
+
+      state.answers[q.id][key] = val;
+      const stmt = q.statements.find(s => s.key === key);
+      const isCorrect = stmt && stmt.answer === val;
+
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+        state.wrongIds.add(q.id);
+      }
+
+      const allDone = q.statements.every(s => typeof state.answers[q.id][s.key] === 'boolean');
+      const allOk = allDone && q.statements.every(s => state.answers[q.id][s.key] === s.answer);
+      if (allOk) state.wrongIds.delete(q.id);
+
+      savePrefs();
+      render();
+
+      if (allOk && state.autoNext && state.index < state.deck.length - 1) {
+        state.autoTimer = setTimeout(() => {
+          state.index += 1;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 900);
+      }
+    }
+
+    function toggleStarCurrent() {
+      const q = state.deck[state.index];
+      if (!q) return;
+      if (state.starred.has(q.id)) {
+        state.starred.delete(q.id);
+        showToast('Đã bỏ đánh dấu');
+      } else {
+        state.starred.add(q.id);
+        showToast('Đã đánh dấu câu khó ⭐');
+      }
+      savePrefs();
+      render();
+    }
+
+    function goPrev() {
+      clearAutoTimer();
+      if (state.index > 0) {
+        state.index -= 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goNext() {
+      clearAutoTimer();
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (state.deck.length > 0) {
+        state.finished = true;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function openGrid() {
+      if (state.deck.length === 0) return;
+      const box = $('grid-nums');
+      box.innerHTML = state.deck.map((q, i) => {
+        const st = getQuestionStatus(q);
+        const cls = ['num-tile'];
+        if (i === state.index && !state.finished) cls.push('cur');
+        if (st === 'ok') cls.push('ok');
+        if (st === 'bad') cls.push('bad');
+        if (state.starred.has(q.id)) cls.push('starred');
+        return `<button type="button" class="${cls.join(' ')}" data-jump="${i}" title="${escapeHtml(q.origLabel)}">${i + 1}</button>`;
+      }).join('');
+      box.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearAutoTimer();
+          state.index = Number(btn.dataset.jump);
+          state.finished = false;
+          closeGrid();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      $('modal-grid').classList.add('open');
+    }
+
+    function closeGrid() {
+      $('modal-grid').classList.remove('open');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      savePrefs();
+    }
+
+    // Bind static controls
+    document.querySelectorAll('.pill[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        buildDeck(mode, mode === 'all' ? 'Đã đảo tất cả 72 câu' : '');
+      });
+    });
+
+    $('btn-theme').addEventListener('click', toggleTheme);
+    $('btn-shuffle').addEventListener('click', () => buildDeck(state.mode, 'Đã đảo đề mới!'));
+    $('btn-grid').addEventListener('click', openGrid);
+    $('btn-jump').addEventListener('click', openGrid);
+    $('btn-close-grid').addEventListener('click', closeGrid);
+    $('modal-grid').addEventListener('click', e => {
+      if (e.target === $('modal-grid')) closeGrid();
+    });
+
+    $('btn-prev').addEventListener('click', goPrev);
+    $('btn-next').addEventListener('click', goNext);
+
+    $('toggle-auto').addEventListener('click', () => {
+      state.autoNext = !state.autoNext;
+      savePrefs();
+      updateHeader();
+      showToast(state.autoNext ? 'Bật tự nhảy khi đúng' : 'Tắt tự nhảy');
+    });
+
+    $('toggle-shuf-opt').addEventListener('click', () => {
+      state.shuffleOpts = !state.shuffleOpts;
+      state.deck.forEach(q => {
+        if (q.type === 'mcq' && !state.answers[q.id]) {
+          state.optOrders[q.id] = state.shuffleOpts ? shuffleArray(LETTERS) : LETTERS.slice();
+        }
+      });
+      savePrefs();
+      render();
+      showToast(state.shuffleOpts ? 'Bật đảo đáp án A-D' : 'Giữ nguyên thứ tự A-D');
+    });
+
+    $('toggle-study').addEventListener('click', () => {
+      state.studyMode = !state.studyMode;
+      savePrefs();
+      render();
+      showToast(state.studyMode ? 'Chế độ Học thuộc: Hiện sẵn đáp án' : 'Chế độ Làm bài');
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'Escape') {
+        closeGrid();
+        return;
+      }
+      if ($('modal-grid').classList.contains('open')) return;
+
+      const k = e.key.toLowerCase();
+      if (k === 'm') {
+        toggleTheme();
+        return;
+      }
+
+      if (k === 'r') {
+        buildDeck(state.mode, 'Đã đảo đề mới!');
+        return;
+      }
+      if (state.finished || state.deck.length === 0) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
+        if (e.key === ' ') e.preventDefault();
+        goNext();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        goPrev();
+        return;
+      }
+      if (k === 's') {
+        toggleStarCurrent();
+        return;
+      }
+
+      const q = state.deck[state.index];
+      if (q && q.type === 'mcq' && !state.answers[q.id] && !state.studyMode) {
+        const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        if (Object.prototype.hasOwnProperty.call(idxMap, k)) {
+          const order = state.optOrders[q.id] || LETTERS;
+          const origKey = order[idxMap[k]];
+          if (origKey) answerMCQ(q, origKey);
+        }
+      }
+    });
+
+    // Init: always shuffle fresh on page load
+    applyTheme();
+    buildDeck(state.mode === 'wrong' && state.wrongIds.size === 0 ? 'all' : (state.mode === 'star' && state.starred.size === 0 ? 'all' : state.mode), '');
+  </script>
+</body>
+</html>
